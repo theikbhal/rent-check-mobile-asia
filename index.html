@@ -1,0 +1,196 @@
+<!-- Repo: rent-check-mobile-asia -->
+<!-- File: index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global City Rent Checker</title>
+  <style>
+    * { box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { margin: 0; background: #f4f6f8; }
+    header { background: #0f172a; color: #fff; padding: 14px; text-align: center; }
+    h1 { font-size: 20px; margin: 0; }
+    .search { padding: 10px; }
+    input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+    .country { margin: 12px; background: #fff; border-radius: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .country h2 { margin: 0; padding: 12px; font-size: 16px; background: #e2e8f0; border-radius: 12px 12px 0 0; }
+    .city { display: flex; justify-content: space-between; padding: 10px 12px; border-top: 1px solid #eee; }
+    .city span { font-size: 14px; }
+    .rent { font-weight: bold; color: #0f766e; }
+    footer { text-align: center; font-size: 12px; padding: 10px; color: #555; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏙️ Global City Rent Checker (Asia First)</h1>
+  </header>
+
+  <div class="search">
+    <input type="text" id="search" placeholder="Search country or city..." />
+  </div>
+
+  <div id="list"></div>
+
+  <footer>
+    Average monthly rent for 1‑BHK (USD, indicative)
+  </footer>
+
+  <script>
+    const data = [
+      {
+        country: "India",
+        cities: {
+          "Mumbai": 450,
+          "Delhi": 350,
+          "Bengaluru": 300,
+          "Chennai": 280,
+          "Hyderabad": 260
+        }
+      },
+      {
+        country: "China",
+        cities: {
+          "Shanghai": 700,
+          "Beijing": 680,
+          "Shenzhen": 650,
+          "Guangzhou": 600,
+          "Hangzhou": 580
+        }
+      },
+      {
+        country: "Japan",
+        cities: {
+          "Tokyo": 1200,
+          "Osaka": 850,
+          "Yokohama": 900,
+          "Nagoya": 780,
+          "Fukuoka": 720
+        }
+      },
+      {
+        country: "South Korea",
+        cities: {
+          "Seoul": 1000,
+          "Busan": 700,
+          "Incheon": 650,
+          "Daegu": 600,
+          "Daejeon": 580
+        }
+      },
+      {
+        country: "Singapore",
+        cities: {
+          "Central": 2200,
+          "Woodlands": 1600,
+          "Tampines": 1700,
+          "Jurong": 1650,
+          "Ang Mo Kio": 1750
+        }
+      },
+      {
+        country: "Indonesia",
+        cities: {
+          "Jakarta": 400,
+          "Surabaya": 280,
+          "Bandung": 260,
+          "Medan": 240,
+          "Bali": 500
+        }
+      },
+      {
+        country: "Thailand",
+        cities: {
+          "Bangkok": 550,
+          "Chiang Mai": 350,
+          "Phuket": 600,
+          "Pattaya": 480,
+          "Khon Kaen": 300
+        }
+      },
+      {
+        country: "Malaysia",
+        cities: {
+          "Kuala Lumpur": 500,
+          "Petaling Jaya": 450,
+          "Johor Bahru": 380,
+          "Penang": 420,
+          "Ipoh": 300
+        }
+      },
+      {
+        country: "Vietnam",
+        cities: {
+          "Ho Chi Minh City": 450,
+          "Hanoi": 400,
+          "Da Nang": 350,
+          "Can Tho": 280,
+          "Hai Phong": 300
+        }
+      },
+      {
+        country: "Philippines",
+        cities: {
+          "Manila": 500,
+          "Quezon City": 420,
+          "Cebu": 450,
+          "Davao": 350,
+          "Baguio": 300
+        }
+      },
+      {
+        country: "United Kingdom",
+        cities: {
+          "London": 1800,
+          "Manchester": 900,
+          "Birmingham": 850,
+          "Leeds": 800,
+          "Liverpool": 820
+        }
+      },
+      {
+        country: "United States",
+        cities: {
+          "New York": 2500,
+          "San Francisco": 2700,
+          "Los Angeles": 2000,
+          "Chicago": 1500,
+          "Houston": 1300
+        }
+      }
+    ];
+
+    const list = document.getElementById('list');
+    const search = document.getElementById('search');
+
+    function render(filter = "") {
+      list.innerHTML = "";
+      data.forEach(c => {
+        const matchCountry = c.country.toLowerCase().includes(filter);
+        const cityEntries = Object.entries(c.cities).filter(([city]) =>
+          city.toLowerCase().includes(filter)
+        );
+
+        if (!matchCountry && cityEntries.length === 0) return;
+
+        const box = document.createElement('div');
+        box.className = 'country';
+        box.innerHTML = `<h2>${c.country}</h2>`;
+
+        (matchCountry ? Object.entries(c.cities) : cityEntries).forEach(([city, rent]) => {
+          const row = document.createElement('div');
+          row.className = 'city';
+          row.innerHTML = `<span>${city}</span><span class="rent">$${rent}</span>`;
+          box.appendChild(row);
+        });
+
+        list.appendChild(box);
+      });
+    }
+
+    search.addEventListener('input', e => render(e.target.value.toLowerCase()));
+
+    render();
+  </script>
+</body>
+</html>
